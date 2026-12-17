@@ -1,0 +1,324 @@
+/* ==========================================================================
+   CV Digital — Dinar Iwang Sugiro
+   A4, maksimal 2 halaman. Warna bisa diubah lewat variabel di :root.
+   ========================================================================== */
+
+:root {
+  --navy: #0e1b33;
+  --blue: #1b4fc4;
+  --ink: #1b1f27;        /* hitam lembut */
+  --muted: #5d6573;
+  --rule: #cfd5df;
+  --paper: #ffffff;
+  --desk: #e9ecf1;
+
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  --margin-x: 17mm;
+  --margin-top: 16mm;
+  --margin-bottom: 14mm;
+  --label-w: 36mm;
+  --col-gap: 8mm;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 9.5pt;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--desk);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+a { color: inherit; text-decoration: none; }
+img { display: block; }
+
+/* ---------- Toolbar (hanya di layar) ---------- */
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--navy);
+  color: #fff;
+}
+.toolbar__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  max-width: 210mm;
+  margin: 0 auto;
+  padding: 12px 16px;
+}
+.toolbar__back { font-size: 13px; font-weight: 500; opacity: 0.85; }
+.toolbar__back:hover { opacity: 1; text-decoration: underline; }
+.toolbar__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.tbtn {
+  padding: 9px 16px;
+  font: 500 13px/1 var(--sans);
+  color: #fff;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.tbtn:hover { background: #fff; color: var(--navy); }
+.tbtn--primary { background: #fff; color: var(--navy); border-color: #fff; }
+.tbtn--primary:hover { background: transparent; color: #fff; }
+.toolbar__hint { flex: 1 1 100%; font-size: 11.5px; line-height: 1.5; opacity: 0.7; }
+.toolbar__hint strong { font-weight: 600; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.toolbar :focus-visible { outline-color: #fff; }
+
+/* ---------- Lembar A4 ---------- */
+.pages { padding: 24px 0 40px; }
+.sheet {
+  position: relative;
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto 24px;
+  padding: var(--margin-top) var(--margin-x) calc(var(--margin-bottom) + 8mm);
+  background: var(--paper);
+  box-shadow: 0 1px 3px rgba(14, 27, 51, 0.12), 0 8px 24px rgba(14, 27, 51, 0.08);
+}
+.sheet::before {              /* garis navy tipis di tepi atas */
+  content: "";
+  position: absolute;
+  left: var(--margin-x);
+  right: var(--margin-x);
+  top: 0;
+  height: 1.6mm;
+  background: var(--navy);
+}
+
+/* ---------- Masthead ---------- */
+.masthead {
+  display: grid;
+  grid-template-columns: var(--label-w) 1fr;
+  column-gap: var(--col-gap);
+  padding-bottom: 7mm;
+}
+.masthead__photo img {
+  width: var(--label-w);
+  height: 48mm;
+  object-fit: cover;
+  object-position: 50% 14%;
+}
+.masthead__id { display: flex; flex-direction: column; justify-content: flex-end; }
+.kicker {
+  font-size: 7.5pt;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+.name {
+  margin-top: 3mm;
+  font-size: 44pt;
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  color: var(--navy);
+}
+.role {
+  margin-top: 5mm;
+  font-size: 13pt;
+  font-weight: 500;
+  color: var(--ink);
+}
+.masthead__meta { margin-top: 1.5mm; font-size: 8.5pt; color: var(--muted); }
+.masthead__meta .sep { color: var(--rule); }
+.nb { white-space: nowrap; }
+
+/* ---------- Baris bergaya Swiss: label | isi ---------- */
+.row {
+  display: grid;
+  grid-template-columns: var(--label-w) 1fr;
+  column-gap: var(--col-gap);
+  padding: 6mm 0 7mm;
+  border-top: 0.25mm solid var(--rule);
+  break-inside: avoid;
+}
+.row:first-of-type { border-top-color: var(--navy); }
+.masthead + .row { border-top: 0.35mm solid var(--navy); }
+.row__label {
+  font-size: 7.5pt;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--navy);
+  padding-top: 0.6mm;
+}
+.row__body { min-width: 0; }
+
+.summary { font-size: 10pt; line-height: 1.6; color: var(--ink); }
+
+/* ---------- Timeline pengalaman ---------- */
+.timeline { position: relative; padding-left: 6mm; }
+.timeline::before {            /* garis vertikal timeline */
+  content: "";
+  position: absolute;
+  left: 0.9mm;
+  top: 1.6mm;
+  bottom: 1mm;
+  width: 0.25mm;
+  background: var(--rule);
+}
+.entry { position: relative; break-inside: avoid; }
+.entry + .entry { margin-top: 6.5mm; }
+.entry::before {               /* penanda tiap pekerjaan */
+  content: "";
+  position: absolute;
+  left: -6mm;
+  top: 1.2mm;
+  width: 2mm;
+  height: 2mm;
+  background: var(--paper);
+  border: 0.3mm solid var(--navy);
+}
+.entry--key::before { background: var(--navy); }
+
+.entry__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6mm;
+}
+.entry__company { font-size: 10.5pt; font-weight: 600; line-height: 1.35; color: var(--navy); }
+.entry__period { flex: none; font-size: 8.5pt; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+.entry__place { margin-top: 0.4mm; font-size: 8.5pt; color: var(--muted); }
+.entry__tag {
+  display: inline-block;
+  margin-left: 2.5mm;
+  font-size: 7pt;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+.entry__list { margin-top: 1.6mm; }
+.entry__list li {
+  position: relative;
+  padding-left: 3.5mm;
+  font-size: 9pt;
+  line-height: 1.5;
+}
+.entry__list li + li { margin-top: 0.6mm; }
+.entry__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 1.6mm;
+  height: 0.25mm;
+  background: var(--muted);
+}
+.entry--key .entry__company { font-size: 11.5pt; }
+
+/* Baris pendidikan / sertifikasi memakai gaya entry tanpa timeline */
+.row__body > .entry__head + .entry__place,
+.row__body > .entry__company + .entry__place { margin-top: 0.6mm; }
+
+/* ---------- Keahlian, bahasa, kontak ---------- */
+.skill-list li {
+  padding: 1.6mm 0;
+  font-size: 10pt;
+  border-bottom: 0.2mm solid var(--rule);
+}
+.skill-list li:first-child { padding-top: 0; }
+.skill-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+
+.lang { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8mm; }
+.lang dt { font-size: 10pt; font-weight: 600; color: var(--navy); }
+.lang dd { font-size: 8.5pt; color: var(--muted); }
+
+.contact-list { display: grid; grid-template-columns: 1fr; gap: 3mm; }
+.contact-list div { display: grid; grid-template-columns: 22mm 1fr; column-gap: 4mm; align-items: baseline; }
+.contact-list dt {
+  font-size: 7.5pt;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.contact-list dd { font-size: 10pt; font-weight: 500; }
+.contact-list a { border-bottom: 0.2mm solid var(--rule); }
+
+/* ---------- Folio & running head ---------- */
+.folio, .runhead {
+  display: flex;
+  justify-content: space-between;
+  font-size: 7.5pt;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.folio {
+  position: absolute;
+  left: var(--margin-x);
+  right: var(--margin-x);
+  bottom: var(--margin-bottom);
+  padding-top: 2.5mm;
+  border-top: 0.25mm solid var(--rule);
+}
+.runhead { margin-bottom: 8mm; }
+.sheet--second .row:first-of-type { border-top-color: var(--navy); }
+
+/* ---------- Layar kecil: susun satu kolom agar terbaca ---------- */
+@media screen and (max-width: 840px) {
+  .pages { padding: 12px 0 24px; }
+  .sheet {
+    width: auto;
+    min-height: 0;
+    margin: 0 12px 16px;
+    padding: 28px 20px 24px;
+  }
+  .sheet::before { left: 20px; right: 20px; }
+  .masthead { grid-template-columns: 1fr; row-gap: 20px; }
+  .masthead__photo img { width: 120px; height: 160px; }
+  .name { font-size: 38pt; }
+  .masthead__meta .sep { display: none; }
+  .masthead__meta .nb { display: block; }
+  .row { grid-template-columns: 1fr; row-gap: 10px; padding: 18px 0 20px; }
+  .entry__head { flex-direction: column; gap: 0; }
+  .folio { position: static; margin-top: 24px; }
+  .lang { grid-template-columns: 1fr; gap: 8px; }
+  .contact-list div { grid-template-columns: 1fr; row-gap: 2px; }
+  .timeline { padding-left: 20px; }
+  .entry::before { left: -20px; }
+  .timeline::before { left: 3px; }
+}
+
+/* ==========================================================================
+   Cetak — A4, tanpa toolbar, warna dipertahankan
+   ========================================================================== */
+@page { size: A4; margin: 0; }
+
+@media print {
+  html, body { width: 210mm; background: #fff; }
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .toolbar { display: none !important; }
+  .pages { padding: 0; }
+  .sheet {
+    width: 210mm;
+    height: 297mm;
+    min-height: 0;
+    margin: 0;
+    box-shadow: none;
+    overflow: hidden;
+    break-after: page;
+    page-break-after: always;
+  }
+  .sheet:last-child { break-after: auto; page-break-after: auto; }
+  .entry, .row { break-inside: avoid; page-break-inside: avoid; }
+  a { color: inherit; }
+}
